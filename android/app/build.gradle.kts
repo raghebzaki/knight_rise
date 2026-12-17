@@ -91,6 +91,18 @@ flutter {
     source = "../.."
 }
 
+// A run without --flavor (Android Studio's plain "main.dart" configuration)
+// builds `assembleDebug` and looks for app-debug.apk, which flavored builds
+// never write. Hand it the dev APK, matching the Dart default for debug.
+val flutterApkDir = layout.buildDirectory.dir("outputs/flutter-apk")
+tasks.matching { it.name == "assembleDebug" }.configureEach {
+    val apkDir = flutterApkDir
+    doLast {
+        val dir = apkDir.get().asFile
+        dir.resolve("app-dev-debug.apk").copyTo(dir.resolve("app-debug.apk"), overwrite = true)
+    }
+}
+
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

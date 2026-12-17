@@ -19,8 +19,8 @@ dart run build_runner build
 # Localization (lib/l10n/arb -> lib/l10n/generated)
 flutter gen-l10n
 
-# Android has native flavors: always pass one (plain `flutter run` fails
-# with "Gradle build failed to produce an .apk file").
+# Android has native flavors: pass one. A debug run without --flavor gets dev;
+# profile and release runs still need it.
 flutter run --flavor dev               # Android, dev (Knight Rise Dev, .dev id)
 flutter run --flavor prod              # Android, prod
 flutter run --dart-define=FLAVOR=dev   # iOS (single Xcode configuration)
